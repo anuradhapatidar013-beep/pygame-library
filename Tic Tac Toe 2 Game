@@ -1,0 +1,42 @@
+import sys
+import pygame
+pygame.init()
+WIDTH = 300
+HEIGHT =300
+screen = pygame.display.set_mode((WIDTH, HEIGHT))
+pygame.display.set_caption("my tic tac toe game")
+board = [["","",""],
+         ["","",""],
+         ["","",""]
+        ]
+player = "X"
+font = pygame.font.Font(None , 80)
+font = pygame.font.Font(None , 80)
+running = True
+while running:
+    screen.fill((255,255,255))
+    pygame.draw.line(screen , (0,0,0), (100,0), (100,300), 3)
+    pygame.draw.line(screen , (0,0,0), (200,0), (200,300), 3)
+    pygame.draw.line(screen , (0,0,0), (0,100), (300,100), 3)
+    pygame.draw.line(screen , (0,0,0), (0,200), (300,200), 3)
+    for i in range (3):
+        for c in range(3):
+            text = font.render(board[i][c] , True , (0,0,0))
+            screen.blit(text, (c *100 +30, i *100 +15))
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+        if event.type == pygame.MOUSEBUTTONDOWN:
+            x,y = event.pos
+            row = y //100
+            col = x //100
+            if board[row][col] == "":
+                board[row][col] = player
+
+                if player =="X":
+                    player ="O"
+                else:
+                    player ="X"
+        pygame.display.update()
+pygame.quit()
+sys.exit()
